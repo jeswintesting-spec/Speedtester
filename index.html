@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpeedTester | Network Performance</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <meta name="theme-color" content="#0b0c10" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <header style="position: relative; width: 100%">
+        <button id="theme-toggle" class="theme-toggle" title="Toggle Theme">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <h1>Speed<span>Tester</span></h1>
+        <p>Measure your network performance in real-time</p>
+      </header>
+
+      <div class="dashboard">
+        <div class="metric-card" id="ping-card">
+          <div class="metric-icon">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
+              />
+            </svg>
+          </div>
+          <div class="metric-content">
+            <h3>Ping</h3>
+            <div class="value-container">
+              <span class="value" id="ping-value">--</span>
+              <span class="unit">ms</span>
+            </div>
+            <div class="sub-metric">
+              Jitter: <span id="jitter-value">--</span> ms
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-card" id="download-card">
+          <div class="metric-icon download-icon">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"
+              />
+            </svg>
+          </div>
+          <div class="metric-content">
+            <h3>Download</h3>
+            <div class="value-container">
+              <span class="value" id="download-value">--</span>
+              <span class="unit unit-toggle" title="Click to toggle unit"
+                >Mbps</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-card" id="upload-card">
+          <div class="metric-icon upload-icon">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"
+              />
+            </svg>
+          </div>
+          <div class="metric-content">
+            <h3>Upload</h3>
+            <div class="value-container">
+              <span class="value" id="upload-value">--</span>
+              <span class="unit unit-toggle" title="Click to toggle unit"
+                >Mbps</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-panel">
+        <div class="action-buttons">
+          <button class="start-btn" id="start-btn">Start Test</button>
+          <button class="share-btn" id="share-btn" style="display: none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            Share
+          </button>
+        </div>
+
+        <div class="status-container">
+          <p id="status-text">Ready to test</p>
+          <div class="progress-bar-bg">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="network-info" id="network-info">
+          <span class="info-label">Network:</span>
+          <span id="isp-value">Detecting...</span>
+          <span class="info-separator">|</span>
+          <span class="info-label">IP:</span>
+          <span id="ip-value">Detecting...</span>
+        </div>
+      </div>
+
+      <div class="chart-container metric-card">
+        <canvas id="speedChart"></canvas>
+      </div>
+
+      <div
+        id="results-container"
+        class="results-container"
+        style="display: none"
+      >
+        <h2>Test History</h2>
+        <div class="table-wrapper">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Ping</th>
+                <th>Download</th>
+                <th>Upload</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <footer class="app-footer">
+        <p>Developed by <span>JSK</span></p>
+        <a
+          href="https://github.com/jeswintesting-spec"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="github-link"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+            ></path>
+          </svg>
+          GitHub Profile
+        </a>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
