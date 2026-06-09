@@ -9,6 +9,11 @@
     <img src="https://img.shields.io/badge/Status-Production%20Ready-66fcf1?style=for-the-badge" alt="Status" />
   </p>
   <p>
+    <a href="https://speedtester-6tp.pages.dev/" target="_blank">
+      <img src="https://img.shields.io/badge/Live%20Demo-speedtester--6tp.pages.dev-0b0c10?style=for-the-badge&logo=cloudflare&logoColor=F38020" alt="Live Demo Hosted on Cloudflare" />
+    </a>
+  </p>
+  <p>
     <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
     <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
     <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
